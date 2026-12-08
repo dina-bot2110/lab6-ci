@@ -16,7 +16,8 @@ def call(path, method='GET'):
 for attempt in range(40):
     try:
         status, data = call('/health')
-        breakexcept OSError:
+        break
+    except urllib.error.URLError:
         time.sleep(.25)
 else:
     raise SystemExit('FAIL: service did not start')
